@@ -4,6 +4,10 @@ Android ve iOS için günlük teknoloji gazetesi: günün haberlerini tek bir ba
 
 [![Flutter](https://img.shields.io/badge/Flutter-3.47%2B-02569B?logo=flutter&logoColor=white)](https://flutter.dev/) [![Dart](https://img.shields.io/badge/Dart-3.13%2B-0175C2?logo=dart&logoColor=white)](https://dart.dev/) [![Android](https://img.shields.io/badge/Android-supported-3DDC84?logo=android&logoColor=white)](https://developer.android.com/) [![iOS](https://img.shields.io/badge/iOS-target%2015%2B-000000?logo=apple&logoColor=white)](https://developer.apple.com/ios/) [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 
+[![Durum](https://img.shields.io/badge/Durum-aktif%20geliştirme-yellow)](#geliştirme-durumu-ve-yol-haritası)
+
+> **Geliştirme aşamasında:** Nexews henüz kararlı bir üretim sürümü değildir. Detaylar için [yol haritasına](#geliştirme-durumu-ve-yol-haritası) bakın.
+
 ## İçindekiler
 
 - [Proje hakkında](#proje-hakkında)
@@ -12,6 +16,7 @@ Android ve iOS için günlük teknoloji gazetesi: günün haberlerini tek bir ba
 - [Teknolojiler](#teknolojiler)
 - [Kurulum ve çalıştırma](#kurulum-ve-çalıştırma)
 - [Kontroller](#kontroller)
+- [Geliştirme durumu ve yol haritası](#geliştirme-durumu-ve-yol-haritası)
 - [Riskler ve sorumluluk reddi](#riskler-ve-sorumluluk-reddi)
 - [Lisans ve katkı](#lisans-ve-katkı)
 
@@ -141,6 +146,22 @@ flutter build apk --release
 ```
 
 Widget testi, arayüzün yerel örnek baskıyla açılmasını, kategori seçimini ve arşiv ekranını kontrol eder. Gerçek RSS yanıtları, günlük bildirim ve arka plan senkronizasyonu için fiziksel Android/iOS cihaz testi ayrıca yapılmalıdır.
+
+## Geliştirme durumu ve yol haritası
+
+> Nexews aktif geliştirme aşamasındadır. Bu depo çalışır bir prototip sunar; henüz üretim veya uygulama mağazası yayınlarına hazır kabul edilmemelidir. Katkı ve geri bildirimler memnuniyetle karşılanır.
+
+Öncelikli geliştirme alanları:
+
+- [ ] Android ve iOS fiziksel cihazlarda bildirim, arka plan yenileme ve çevrimdışı kullanım senaryolarını test etmek.
+- [ ] Android'de HTTP erişimini geliştirici ortamıyla sınırlamak ve yayın imzalama yapılandırmasını tamamlamak.
+- [ ] iOS derlemesini, izinleri, zamanlama davranışını ve cihaz içi çeviriyi macOS/Xcode ortamında doğrulamak.
+- [ ] RSS kaynak hataları, gecikmeler, eksik veriler ve haber tekrarlarını daha sağlam biçimde ele almak.
+- [ ] Arşiv için depolama sınırı, temizleme ve yedekleme seçenekleri eklemek.
+- [ ] Birim/entegrasyon testlerini genişletmek ve otomatik GitHub Actions kontrolleriyle derleme kalitesini izlemek.
+- [ ] İsteğe bağlı sunucu için HTTPS, erişim kontrolü ve API kullanım sınırları tasarlamak.
+
+Bu maddeler planlanan iyileştirmelerdir; tamamlanmış özellikler olarak değerlendirilmemelidir.
 
 ## Riskler ve sorumluluk reddi
 
