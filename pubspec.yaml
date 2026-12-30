@@ -1,0 +1,25 @@
+name: nexews
+description: Daily technology newspaper
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  shared_preferences: ^2.3.3
+  flutter_local_notifications: ^19.0.0
+  timezone: ^0.10.0
+  flutter_timezone: ^4.1.0
+  url_launcher: ^6.3.1
+  workmanager: ^0.10.11
+  google_mlkit_translation: ^1.0.3
+  google_mlkit_language_id: ^1.0.3
+  xml: ^6.6.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+flutter:
+  uses-material-design: true
