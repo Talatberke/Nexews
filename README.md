@@ -41,7 +41,7 @@ flowchart TD
   B -- Hayır --> C[Dört RSS kaynağına HTTPS istekleri]
   B -- Evet --> D[Python /edition servisi]
   D --> E[RSS toplama ve önbellek]
-  E --> F{OpenAI anahtarı var mı?}
+  E --> F{API anahtarı var mı?}
   F -- Evet --> G[İsteğe bağlı özet düzenleme]
   F -- Hayır --> H[JSON baskısı]
   G --> H
@@ -54,7 +54,7 @@ flowchart TD
 ```
 
 1. İstemci RSS girdilerini ayrıştırır, HTML kalıntılarını temizler, kategori ve puan belirler; benzer başlıkları eleyerek en fazla 80 haber seçer.
-2. `NEWS_API` tanımlıysa istemci JSON baskısını Python servisinden alır. Servis en fazla sekiz haber seçer ve yalnızca sunucu tarafında anahtar bulunduğunda OpenAI özetleme işlemini dener.
+2. `NEWS_API` tanımlıysa istemci JSON baskısını Python servisinden alır. Servis en fazla sekiz haber seçer ve yalnızca sunucu tarafında anahtar bulunduğunda AI özetleme işlemini dener.
 3. Başarılı baskı cihazda ve tarihli arşivde saklanır; ağ hatasında mevcut önbellek gösterilir.
 4. Bildirim zamanlaması ve arka plan yenilemesi ayrı çalışır; kesin zamanlama işletim sistemi tarafından garanti edilmez.
 
@@ -85,7 +85,7 @@ Linux, macOS, Windows ve web Flutter iskeletleri de projede bulunur; ML Kit, bil
 | Çeviri | google_mlkit_translation ^1.0.3, google_mlkit_language_id ^1.0.3 | Dil tespiti ve cihaz içi çeviri |
 | Bağlantılar | url_launcher ^6.3.1 | Orijinal habere yönlendirme |
 | İsteğe bağlı servis | Python 3.10+ standart kütüphane | RSS, JSON API, önbellek |
-| İsteğe bağlı AI | OpenAI API | Başlık ve özet düzenleme |
+| İsteğe bağlı AI | API | Başlık ve özet düzenleme |
 
 Sürümler `pubspec.yaml` içindeki kısıtlardır; kesin sürümler `pubspec.lock` dosyasındadır. Kilit dosyası Dart 3.13+ ve Flutter 3.47+ ister.
 
@@ -132,7 +132,7 @@ iOS ve diğer ağ ortamlarında erişilebilir bir HTTPS uç noktası kullanın. 
 | `NEWS_API` | Boş | Flutter derleme zamanı parametresi; boşsa istemci doğrudan RSS okur |
 | `HOST` | `127.0.0.1` | Python servis dinleme adresi |
 | `PORT` | `8000` | Python servis portu |
-| `OPENAI_API_KEY` | Tanımsız | İsteğe bağlı, yalnızca sunucuda tutulur |
+| `API_KEY` | Tanımsız | İsteğe bağlı, yalnızca sunucuda tutulur |
 | `OPENAI_MODEL` | `gpt-4o-mini` | İsteğe bağlı API modeli, erişim ve fiyat değişebilir |
 
 `server/.env.example` örnek değişken listesidir; Python servisi `.env` dosyasını kendiliğinden okumaz. Değişkenleri işletim sistemi ortamına veya güvenli secret yöneticisine tanımlayın. Anahtarı `.dart` dosyalarına veya mobil derleme parametrelerine koymayın.
